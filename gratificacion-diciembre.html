@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de gratificación de diciembre 2026 | Erick Nikson</title>
+  <meta name="description" content="Estima tu gratificación de diciembre de 2026 en Perú y revisa el desglose por gratificación, bonificación extraordinaria y descuentos.">
+  <link rel="canonical" href="https://hub-erick-nikson-v1.vercel.app/gratificacion-diciembre">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/herramientas/gratificacion.css">
+  <script src="/assets/herramientas/gratificacion.js" defer></script>
+</head>
+<body class="grati-page">
+  <header class="grati-shell grati-header">
+    <a href="/" class="grati-back"><span aria-hidden="true">←</span> Erick Nikson</a>
+  </header>
+  <main class="grati-shell">
+    <p class="grati-kicker">Diciembre 2026 · Perú</p>
+    <h1>Calcula tu gratificación de diciembre</h1>
+    <p class="grati-intro">Estima cuánto podrías recibir si trabajas en planilla del sector privado.</p>
+
+    <div class="grati-layout">
+      <form id="grati-form" class="grati-form" autocomplete="off" hidden>
+        <div class="grati-fields">
+          <div class="grati-field">
+            <label for="grati-salary">Sueldo básico bruto (S/)</label>
+            <input id="grati-salary" type="number" inputmode="decimal" min="0.01" max="999999999.99" step="0.01" placeholder="Ej. 3000" aria-describedby="grati-salary-help" required>
+            <small id="grati-salary-help">El sueldo vigente al 30 de noviembre, antes de descuentos.</small>
+          </div>
+          <div class="grati-field">
+            <label for="grati-start">Fecha de ingreso a planilla</label>
+            <input id="grati-start" type="date" min="1900-01-01" max="2026-12-31" required>
+          </div>
+          <div class="grati-field">
+            <label for="grati-regime">Régimen laboral</label>
+            <select id="grati-regime" required>
+              <option value="">Selecciona tu régimen</option>
+              <option value="general">General privado</option>
+              <option value="small">Pequeña empresa REMYPE</option>
+              <option value="micro">Microempresa REMYPE</option>
+              <option value="other">No sé / otro régimen</option>
+            </select>
+            <a class="grati-help" href="https://www.gob.pe/institucion/sunafil/noticias/1159072-trabajas-en-una-mype-conoce-" target="_blank" rel="noopener noreferrer">Cómo consultar el REMYPE</a>
+          </div>
+          <div class="grati-field" id="grati-health-field">
+            <label for="grati-health">Cobertura de salud</label>
+            <select id="grati-health" required>
+              <option value="">Selecciona tu cobertura</option>
+              <option value="essalud">EsSalud · 9 %</option>
+              <option value="eps">EPS del empleador · 6,75 %</option>
+            </select>
+            <details class="grati-inline-help">
+              <summary>¿Cómo sé si tengo EPS?</summary>
+              <p>Confirma con planillas si tu empleador te afilió a una EPS. Si contrataste un seguro por tu cuenta, confirma cuál es tu cobertura por planilla.</p>
+            </details>
+          </div>
+        </div>
+        <p id="grati-months" class="grati-months" hidden></p>
+
+        <details id="grati-advanced" class="grati-advanced">
+          <summary>Agregar otros datos</summary>
+          <div class="grati-fields">
+            <div class="grati-field">
+              <label for="grati-family">Asignación familiar (S/)</label>
+              <input id="grati-family" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" placeholder="0.00" aria-describedby="grati-family-help">
+              <small id="grati-family-help">Ingresa el monto de tu boleta si aún no lo sumaste al sueldo.</small>
+            </div>
+            <div class="grati-field">
+              <label for="grati-fixed">Otros ingresos fijos remunerativos (S/)</label>
+              <input id="grati-fixed" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" placeholder="0.00">
+            </div>
+            <div class="grati-field">
+              <label for="grati-absences">Días no computables</label>
+              <input id="grati-absences" type="number" inputmode="numeric" min="0" max="180" step="1" placeholder="0" aria-describedby="grati-absences-help">
+              <small id="grati-absences-help">Solo dentro de los meses contados. Ejemplo: licencia sin goce.</small>
+            </div>
+            <div class="grati-field">
+              <label for="grati-deductions">Descuentos conocidos (S/)</label>
+              <input id="grati-deductions" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" placeholder="0.00" aria-describedby="grati-deductions-help">
+              <small id="grati-deductions-help">Incluye solo descuentos aplicables que ya conozcas.</small>
+            </div>
+          </div>
+          <details id="grati-variable-panel" class="grati-variable-panel">
+            <summary>Horas extras, comisiones o bonos variables</summary>
+            <p>Si complementan tu sueldo fijo, ingresa cuánto recibiste cada mes. Cada concepto se incluye si lo recibiste en al menos tres meses.</p>
+            <div id="grati-variables"></div>
+          </details>
+        </details>
+        <button class="grati-button" type="submit">Calcular mi gratificación <span aria-hidden="true">→</span></button>
+      </form>
+      <noscript><p>Activa JavaScript para usar la calculadora o consulta la <a href="https://www.gob.pe/72288">calculadora oficial del MTPE</a>.</p></noscript>
+
+      <section id="grati-result" class="grati-result" tabindex="-1" aria-labelledby="grati-result-title" hidden>
+        <p id="grati-result-title">Tu gratificación estimada</p>
+        <p id="grati-total" class="grati-total">—</p>
+        <p id="grati-message" role="status">Completa tus datos para ver el cálculo.</p>
+        <div id="grati-breakdown" hidden>
+          <div class="grati-bar" aria-hidden="true"><span id="grati-bar-base"></span><span id="grati-bar-bonus"></span></div>
+          <dl>
+            <div><dt class="grati-base-label">Gratificación base</dt><dd id="grati-base"></dd></div>
+            <div><dt class="grati-bonus-label" id="grati-bonus-label">Bonificación extraordinaria</dt><dd id="grati-bonus"></dd></div>
+            <div id="grati-deduction-row" hidden><dt>Descuentos ingresados</dt><dd id="grati-deduction"></dd></div>
+          </dl>
+          <p id="grati-note" class="grati-result-note"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="grati-guides" aria-labelledby="grati-guides-title">
+      <h2 id="grati-guides-title">Ayuda para tu cálculo</h2>
+      <ul>
+        <li><a href="https://cdn.www.gob.pe/uploads/document/file/3321103/guia_gratificaciones.pdf" target="_blank" rel="noopener noreferrer">Guía del MTPE sobre gratificaciones</a></li>
+        <li><a href="https://www.gob.pe/institucion/sunafil/noticias/676065-calcula-tu-grati-aplicativo-de-la-sunafil-ya-ha-resuelto-mas-de-110-000-consultas-desde-su-lanzamiento-en-2021" target="_blank" rel="noopener noreferrer">Regímenes laborales y bonificación · SUNAFIL</a></li>
+        <li><a href="https://www.gob.pe/72288" target="_blank" rel="noopener noreferrer">Consulta oficial si ya cesaste · MTPE</a></li>
+      </ul>
+      <p>El cálculo se hace en tu navegador. Tus datos no se envían ni se guardan.</p>
+      <p>Para regímenes especiales, remuneración exclusivamente variable o licencia sin goce durante la oportunidad de pago, consulta el caso con planillas o el MTPE.</p>
+    </section>
+  </main>
+</body>
+</html>
